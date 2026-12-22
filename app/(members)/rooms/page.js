@@ -9,8 +9,9 @@ import { bookSlot, cancelBooking } from './actions'
 export const metadata = { title: 'Conference Rooms | KW Partners' }
 
 export default async function Rooms({ searchParams }) {
+  const sp = await searchParams
   const viewer = await requireApproved()
-  const date = parseDate(searchParams.date)
+  const date = parseDate(sp.date)
   const slots = slotsForDay(date)
   const [rooms, booked, mine] = await Promise.all([
     activeRooms(),
@@ -34,8 +35,8 @@ export default async function Rooms({ searchParams }) {
 
         <section className="section section-dark">
           <div className="container">
-            {searchParams.booked && <p className="notice notice-ok">Booked! A confirmation email is on its way.</p>}
-            {searchParams.error && <p className="notice notice-err">{searchParams.error}</p>}
+            {sp.booked && <p className="notice notice-ok">Booked! A confirmation email is on its way.</p>}
+            {sp.error && <p className="notice notice-err">{sp.error}</p>}
 
             <div className="cal-head">
               <a href={`/rooms?date=${addDays(date, -1)}`} className="btn btn-outline">‹ Prev day</a>

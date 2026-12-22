@@ -13,7 +13,8 @@ function shiftMonth(ym, n) {
 }
 
 export default async function Calendar({ searchParams }) {
-  const ym = /^\d{4}-\d{2}$/.test(searchParams.m || '') ? searchParams.m : todayET().slice(0, 7)
+  const sp = await searchParams
+  const ym = /^\d{4}-\d{2}$/.test(sp.m || '') ? sp.m : todayET().slice(0, 7)
   const first = `${ym}-01`
   const next = `${shiftMonth(ym, 1)}-01`
   const events = await eventsBetween(zonedToUtc(first).toISOString(), zonedToUtc(next).toISOString())

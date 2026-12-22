@@ -5,6 +5,7 @@ import { addRoom, toggleRoom, bookOnBehalf } from '../actions'
 import { cancelBooking } from '../../rooms/actions'
 
 export default async function AdminRooms({ searchParams }) {
+  const sp = await searchParams
   const db = getDb()
   const [{ data: rooms }, { data: bookings }] = db ? await Promise.all([
     db.from('rooms').select('*').order('sort'),
@@ -15,8 +16,8 @@ export default async function AdminRooms({ searchParams }) {
 
   return (
     <>
-      {searchParams.error && <p className="notice notice-err">{searchParams.error}</p>}
-      {searchParams.saved && <p className="notice notice-ok">Booked.</p>}
+      {sp.error && <p className="notice notice-err">{sp.error}</p>}
+      {sp.saved && <p className="notice notice-ok">Booked.</p>}
 
       <h2>Rooms</h2>
       <table className="data-table">

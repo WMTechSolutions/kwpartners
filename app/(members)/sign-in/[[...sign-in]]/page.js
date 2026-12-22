@@ -8,7 +8,7 @@ export default function SignInPage() {
     <>
       <Navbar />
       <main className="auth-wrap">
-        <SignIn />
+        <SignIn fallbackRedirectUrl="/portal" />
       </main>
     </>
   )

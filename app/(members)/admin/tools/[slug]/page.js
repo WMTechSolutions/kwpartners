@@ -19,8 +19,9 @@ const ADMIN_TOOL_COMPONENTS = {
 
 export default async function AdminToolPage({ params }) {
   await requireStaff()
+  const { slug } = await params
 
-  const tool = getLeadershipTool(params.slug)
+  const tool = getLeadershipTool(slug)
   if (!tool) notFound()
 
   const ToolComponent = ADMIN_TOOL_COMPONENTS[tool.slug]

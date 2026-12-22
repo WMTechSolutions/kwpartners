@@ -3,8 +3,9 @@ import { getDb } from '../../../../../lib/supabase'
 import { fmtDateLong, fmtTime } from '../../../../../lib/time'
 
 export default async function EventRsvps({ params }) {
+  const { id } = await params
   const db = getDb(); if (!db) notFound()
-  const { data: event } = await db.from('events').select('*').eq('id', params.id).maybeSingle()
+  const { data: event } = await db.from('events').select('*').eq('id', id).maybeSingle()
   if (!event) notFound()
   const { data: rsvps } = await db.from('rsvps').select('*').eq('event_id', event.id).order('created_at')
   const total = rsvps.reduce((n, r) => n + r.guests, 0)

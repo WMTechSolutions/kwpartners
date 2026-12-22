@@ -8,7 +8,7 @@ export default function SignUpPage() {
     <>
       <Navbar />
       <main className="auth-wrap">
-        <SignUp />
+        <SignUp fallbackRedirectUrl="/pending-approval" />
       </main>
     </>
   )

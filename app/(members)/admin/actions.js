@@ -14,9 +14,10 @@ const str = (fd, k) => String(fd.get(k) ?? '').trim()
 // ── Members ──────────────────────────────────────────────
 export async function approveMember(fd) {
   await requireStaff()
+  const clerk = await clerkClient()
   const id = str(fd, 'id')
-  const user = await clerkClient.users.getUser(id)
-  await clerkClient.users.updateUserMetadata(id, { publicMetadata: { approved: true, denied: false } })
+  const user = await clerk.users.getUser(id)
+  await clerk.users.updateUserMetadata(id, { publicMetadata: { approved: true, denied: false } })
   await sendEmail({
     to: user.primaryEmailAddress?.emailAddress,
     subject: 'Your KWRP Agent Portal access is approved',
@@ -27,13 +28,15 @@ export async function approveMember(fd) {
 
 export async function denyMember(fd) {
   await requireStaff()
-  await clerkClient.users.updateUserMetadata(str(fd, 'id'), { publicMetadata: { approved: false, denied: true } })
+  const clerk = await clerkClient()
+  await clerk.users.updateUserMetadata(str(fd, 'id'), { publicMetadata: { approved: false, denied: true } })
   revalidatePath('/admin')
 }
 
 export async function revokeMember(fd) {
   await requireStaff()
-  await clerkClient.users.updateUserMetadata(str(fd, 'id'), { publicMetadata: { approved: false, denied: false } })
+  const clerk = await clerkClient()
+  await clerk.users.updateUserMetadata(str(fd, 'id'), { publicMetadata: { approved: false, denied: false } })
   revalidatePath('/admin')
 }
 

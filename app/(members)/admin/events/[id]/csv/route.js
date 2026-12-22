@@ -16,7 +16,8 @@ export async function GET(_req, { params }) {
   const db = getDb()
   if (!db) return new Response('Database not configured', { status: 500 })
 
-  const { data: rsvps } = await db.from('rsvps').select('*').eq('event_id', params.id).order('created_at')
+  const { id } = await params
+  const { data: rsvps } = await db.from('rsvps').select('*').eq('event_id', id).order('created_at')
   const lines = [['Name', 'Email', 'Phone', 'Guests', 'Registered'].map(cell).join(',')]
   for (const r of rsvps ?? []) lines.push([r.name, r.email, r.phone, r.guests, r.created_at].map(cell).join(','))
   return new Response(lines.join('\r\n'), {

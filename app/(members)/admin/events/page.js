@@ -3,6 +3,7 @@ import { fmtDate, fmtTime } from '../../../../lib/time'
 import { createEvent, deleteEvent } from '../actions'
 
 export default async function AdminEvents({ searchParams }) {
+  const sp = await searchParams
   const db = getDb()
   const { data: events } = db
     ? await db.from('events').select('*, rsvps(guests)').gte('starts_at', new Date(Date.now() - 7 * 864e5).toISOString()).order('starts_at')
@@ -10,8 +11,8 @@ export default async function AdminEvents({ searchParams }) {
 
   return (
     <>
-      {searchParams.error && <p className="notice notice-err">{searchParams.error}</p>}
-      {searchParams.saved && <p className="notice notice-ok">Saved.</p>}
+      {sp.error && <p className="notice notice-err">{sp.error}</p>}
+      {sp.saved && <p className="notice notice-ok">Saved.</p>}
       {!db && <p className="notice notice-err">Database not configured (see .env.local.example).</p>}
 
       <h2>Add event</h2>

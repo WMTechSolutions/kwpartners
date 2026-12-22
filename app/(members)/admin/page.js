@@ -20,7 +20,8 @@ const Btn = ({ action, id, label, danger }) => (
 )
 
 export default async function AdminMembers() {
-  const { data: users } = await clerkClient.users.getUserList({ limit: 200, orderBy: '-created_at' })
+  const clerk = await clerkClient()
+  const { data: users } = await clerk.users.getUserList({ limit: 200, orderBy: '-created_at' })
   const pending = users.filter(u => !u.publicMetadata?.approved && !u.publicMetadata?.denied && !u.publicMetadata?.role)
   const approved = users.filter(u => u.publicMetadata?.approved || u.publicMetadata?.role)
   const denied = users.filter(u => u.publicMetadata?.denied)

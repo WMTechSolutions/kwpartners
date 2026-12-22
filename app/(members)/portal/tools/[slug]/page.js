@@ -37,8 +37,9 @@ const TOOL_COMPONENTS = {
 
 export default async function AgentToolPage({ params }) {
   await requireApproved()
+  const { slug } = await params
 
-  const tool = getAgentTool(params.slug)
+  const tool = getAgentTool(slug)
   if (!tool) notFound()
 
   const ToolComponent = TOOL_COMPONENTS[tool.slug]

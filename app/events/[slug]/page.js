@@ -8,12 +8,14 @@ import { fmtDateLong, fmtTime } from '../../../lib/time'
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
-  const e = await getEventBySlug(params.slug)
+  const { slug } = await params
+  const e = await getEventBySlug(slug)
   return { title: e ? `${e.title} | KW Partners` : 'Event | KW Partners' }
 }
 
 export default async function EventPage({ params }) {
-  const e = await getEventBySlug(params.slug)
+  const { slug } = await params
+  const e = await getEventBySlug(slug)
   if (!e) notFound()
   const taken = e.capacity ? await rsvpCount(e.id) : 0
   const full = e.capacity && taken >= e.capacity
