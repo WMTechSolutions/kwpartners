@@ -9,6 +9,7 @@ const tabs = [
   ['/admin/rooms', 'Rooms'],
   ['/admin/content', 'Portal Content'],
   ['/admin/submissions', 'Form Submissions'],
+  ['/admin/tools', 'Leadership Tools'],
 ]
 
 export default async function AdminLayout({ children }) {

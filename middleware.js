@@ -5,5 +5,5 @@ import { clerkMiddleware } from '@clerk/nextjs/server'
 export default clerkMiddleware()
 
 export const config = {
-  matcher: ['/portal(.*)', '/admin(.*)', '/rooms(.*)', '/pending-approval', '/sign-in(.*)', '/sign-up(.*)'],
+  matcher: ['/portal(.*)', '/admin(.*)', '/rooms(.*)', '/api/tools(.*)', '/pending-approval', '/sign-in(.*)', '/sign-up(.*)'],
 }
